@@ -70,7 +70,7 @@ attached and algorithmic trading is on. A sad face means it is attached but
 not permitted to trade.
 
 For an end-to-end test, send a
-[manual alert](https://tickerly.net/trigger-manual-alert/) from Tickerly and
+[manual alert](../monitoring/manual-alert.md) from Tickerly and
 watch for the order in your terminal. That tests the whole path — queue,
 connector, broker — without waiting for your strategy to fire.
 

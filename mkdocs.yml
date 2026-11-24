@@ -83,8 +83,12 @@ nav:
       - Full trade: alerts/types/full-trade.md
       - Directional: alerts/types/directional.md
       - Close all: alerts/types/close-all.md
+  - Monitoring:
+      - Alert log: monitoring/alert-log.md
+      - Notifications: monitoring/notifications.md
+      - Send a manual alert: monitoring/manual-alert.md
+  - Errors:
+      - Error messages: errors/index.md
 
 # Remaining sections to be added:
-#   - Monitoring
-#   - Errors
 #   - Reference

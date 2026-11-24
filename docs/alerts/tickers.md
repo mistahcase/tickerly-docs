@@ -31,13 +31,17 @@ explicitly:
 Write the symbol exactly as your exchange lists it. Common reasons to
 override:
 
-- Your chart uses a spot pair but you want to trade the perpetual, or the
-  reverse.
 - Your broker appends a suffix to the instrument name, such as `EURUSD.pro`.
 - TradingView's data provider and your exchange list the instrument
   differently.
 - You want one strategy to trade a different instrument from the one it was
   backtested on.
+
+!!! note "The ticker does not choose spot or futures"
+    Overriding the ticker changes which instrument is named, not which market
+    it trades on. Spot or futures is set by the connection your pointer
+    belongs to. Exchanges that offer both have a separate connection for each
+    — see [Choosing a connection](../exchanges/supported.md#choosing-a-connection).
 
 ## Symbols must exist on your exchange
 

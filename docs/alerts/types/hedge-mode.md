@@ -87,7 +87,10 @@ Most exchanges default to one-way mode.
 
 === "Oanda"
 
-    No account setting is required.
+    Hedging is set on your Oanda account. With it on, long and short positions
+    can be open at once; with it off, opposite orders net out. Tickerly
+    follows the account's setting — see
+    [Position mode](../../exchanges/position-mode.md).
 
 === "MetaTrader"
 
@@ -98,8 +101,10 @@ Most exchanges default to one-way mode.
 
 Binance, Bybit, Bitget, Oanda, MetaTrader 4 and MetaTrader 5.
 
-On Oanda the standard alert is enough on its own; including `hedgemode` is
-accepted and does no harm.
+On Oanda, standard alerts and hedge mode alerts behave the same, so the
+standard alert is enough on its own; including `hedgemode` is accepted and
+does no harm. Whether long and short can be open at once is decided by your
+Oanda account's hedging setting.
 
 ## Constraints
 
@@ -108,7 +113,8 @@ accepted and does no harm.
 **Mismatched modes are rejected.** Sending hedge alerts to an account in
 one-way mode, or standard alerts to an account in hedge mode, produces
 rejections from the exchange. If orders stopped placing after you changed your
-account's position mode, this is usually why.
+account's position mode, this is usually why. Oanda is the exception: both
+alert formats work there.
 
 ## See also
 

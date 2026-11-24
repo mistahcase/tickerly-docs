@@ -30,6 +30,9 @@ each other's trades.
     If orders stopped placing right after you changed a setting on your
     exchange, this is the usual cause.
 
+    Oanda is the exception: standard alerts work whether or not hedging is on.
+    See the Oanda tab below.
+
 ## Setting the mode
 
 Position mode is set at your exchange, not in Tickerly. It is a trading
@@ -55,7 +58,17 @@ key screen.
 
 === "Oanda"
 
-    No account setting is needed. Standard alerts work either way.
+    Hedging is a setting on your Oanda account, not on your Tickerly
+    connection. Tickerly follows whichever your account uses:
+
+    - **Hedging on** — long and short positions on one instrument can be open
+      at the same time. Standard alerts and hedge mode alerts behave the same:
+      an exit closes the side it belongs to, and an entry opens in the
+      direction your strategy sends.
+    - **Hedging off** — opposite orders net out into a single position, as in
+      one-way mode.
+
+    Either way, standard alerts work and nothing needs changing in Tickerly.
 
 === "MetaTrader"
 

@@ -4,26 +4,32 @@ Each row is a connection type you can select when adding an exchange. Where an
 exchange appears more than once, the entries are separate connections with
 separate credentials, pointers and capabilities.
 
-| Connection | Markets |
-|---|---|
-| Oanda | Forex, indices, commodities, metals, bonds |
-| Capital.com | Forex, indices, commodities, shares, crypto |
-| Alpaca | Stocks, indices, crypto |
-| MetaTrader 4 | Any market your broker offers |
-| MetaTrader 5 | Any market your broker offers |
-| Binance | Crypto spot |
-| Binance USD-M | Crypto futures, USD-margined |
-| Binance COIN-M | Crypto futures, coin-margined |
-| Binance US | Crypto spot, available to US residents |
-| Bybit | Crypto futures |
-| Bitget | Crypto futures |
-| Kraken | Crypto spot |
-| Kraken Margin | Crypto margin |
-| Kraken Futures | Crypto futures |
-| KuCoin | Crypto spot |
-| KuCoin Futures | Crypto futures |
-| Hyperliquid Spot | Crypto spot, decentralised |
-| Hyperliquid Perps | Crypto perpetuals, decentralised |
+| Connection | Markets | Plan |
+|---|---|---|
+| Oanda | Forex, indices, commodities, metals, bonds | Level 3 |
+| Capital.com | Forex, indices, commodities, shares, crypto | Level 3 |
+| Alpaca | Stocks, indices, crypto | Level 3 |
+| MetaTrader 4 | Any market your broker offers | Level 4 |
+| MetaTrader 5 | Any market your broker offers | Level 4 |
+| Binance | Crypto spot | Level 2 |
+| Binance USD-M | Crypto futures, USD-margined | Level 2 |
+| Binance COIN-M | Crypto futures, coin-margined | Level 2 |
+| Binance US | Crypto spot, available to US residents | Level 2 |
+| Bybit | Crypto futures | Level 2 |
+| Bitget | Crypto futures | Level 2 |
+| Kraken | Crypto spot | Level 2 |
+| Kraken Margin | Crypto margin | Level 2 |
+| Kraken Futures | Crypto futures | Level 2 |
+| KuCoin | Crypto spot | Level 2 |
+| KuCoin Futures | Crypto futures | Level 2 |
+| Hyperliquid Spot | Crypto spot, decentralised | Level 2 |
+| Hyperliquid Perps | Crypto perpetuals, decentralised | Level 2 |
+
+**Plan** is the lowest Tickerly plan that includes the connection. Each level
+includes the connections of the levels below it: Level 3 adds Oanda,
+Capital.com and Alpaca to the crypto connections, and Level 4 adds MetaTrader.
+Current prices and limits are on the
+[plans page](https://tickerly.net/automated-trading-plans/).
 
 ## Feature support
 
@@ -63,6 +69,9 @@ and are not listed.
 **Close all** — flattening a symbol without stating a size. See
 [Close all alerts](../alerts/types/close-all.md).
 
+**Demo account** — the exchange runs a demo or test environment that Tickerly
+can route to. See [Demo and test accounts](demo-accounts.md).
+
 ## Availability varies by country
 
 Support here means Tickerly can place the order. Whether you can trade a given
@@ -82,8 +91,11 @@ specific markets only.
 
 Three things decide which you want:
 
-**The market.** Spot and futures are separate connections on Binance, Kraken,
-KuCoin and Hyperliquid. Pick the one matching what your strategy trades — a
+**The market.** The connection decides whether an order trades spot or
+futures. On Binance, Kraken, KuCoin and Hyperliquid, spot and futures are
+separate connections, each with its own pointer, and an alert trades the
+market of the connection it is sent to. Changing the `ticker` does not switch
+between them. Pick the connection matching what your strategy trades — a
 strategy that goes short needs a futures, margin or CFD connection, since spot
 cannot short.
 

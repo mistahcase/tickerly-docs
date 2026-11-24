@@ -28,6 +28,9 @@ alert behaved differently from how you expected.
 | Look up a specific field | [Field reference](alerts/fields.md) |
 | Know when Tickerly opens vs closes a position | [Entries, exits and positions](alerts/positions.md) |
 | Work out which alert type you need | [Choosing an alert type](alerts/choosing.md) |
+| Test a connection without waiting for your strategy | [Send a manual alert](monitoring/manual-alert.md) |
+| See what happened to an alert | [Alert log](monitoring/alert-log.md) |
+| Understand an error message | [Errors](errors/index.md) |
 
 ## Conventions
 

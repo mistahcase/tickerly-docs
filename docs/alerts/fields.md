@@ -33,16 +33,20 @@ Tickerly converts it into the format your exchange expects, so you do not
 need to match the exchange's naming yourself — see
 [Ticker formats](tickers.md).
 
-You can override it with a fixed value to run a strategy on one symbol while
-trading another:
+You can override it with a fixed value, for example when TradingView and your
+exchange list the same instrument under different names, or to run a strategy
+on one symbol while trading another:
 
 ```json
 "ticker": "BTCUSDT"
 ```
 
-This is useful when your chart uses a spot pair but you want to trade the
-equivalent perpetual, or when TradingView and your exchange list the same
-instrument under different names.
+!!! note "The ticker names the instrument, not the market"
+    Whether an order trades spot or futures is decided by the exchange
+    connection your `pointer` belongs to, never by the ticker. Exchanges that
+    offer both have a separate connection for each, with its own pointer. To
+    trade futures, send the alert to your futures connection's pointer — see
+    [Choosing a connection](../exchanges/supported.md#choosing-a-connection).
 
 ---
 

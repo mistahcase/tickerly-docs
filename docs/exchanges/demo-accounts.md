@@ -7,7 +7,9 @@ way to check a strategy end to end before risking anything.
 ## Enabling it
 
 There is no separate setting. Tickerly routes a connection to your exchange's
-demo environment when the connection's name contains the word **test**.
+demo environment when the connection's name contains the word **test**. This
+applies to every direct connection: the crypto exchanges, Oanda, Capital.com
+and Alpaca.
 
 When adding the exchange, put `test` anywhere in **EXCHANGE ACCOUNT NAME**:
 
@@ -29,6 +31,11 @@ word or inside a longer word is treated as a demo connection.
 
     A demo connection without `test` in the name will be sent to your live
     account instead. Check the name before you enable a strategy.
+
+!!! note "MetaTrader works differently"
+    A MetaTrader connection trades whichever account your terminal is logged
+    into, so the connection's name does not decide it. To trade demo, log the
+    terminal into your broker's demo account.
 
 ## Use demo credentials
 
@@ -69,9 +76,13 @@ strategy's profitability.
 ## Supported exchanges
 
 Most supported exchanges offer a demo environment, but not all, and some offer
-one for certain markets only. If orders on a `test` connection are rejected
-with credential or availability errors, check whether your exchange runs a
-demo environment for that market.
+one for certain markets only. The **Demo account** column under
+[Feature support](supported.md#feature-support) shows which do. If orders on a
+`test` connection are rejected with credential or availability errors, check
+whether your exchange runs a demo environment for that market.
+
+To test a new connection without waiting for your strategy, send it a
+[manual alert](../monitoring/manual-alert.md).
 
 ## Next
 

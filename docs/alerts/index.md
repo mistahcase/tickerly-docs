@@ -31,6 +31,9 @@ http://alerts.tickerly.net
 Set this under the **Notifications** tab of the TradingView alert, with
 **Webhook URL** ticked.
 
+TradingView offers webhook alerts on its paid plans only, so automating with
+Tickerly needs a paid TradingView plan.
+
 !!! note "The endpoint is HTTP, not HTTPS"
     This is deliberate. Alert messages contain no account credentials — only a
     ticker, an order instruction and your pointer — and plain HTTP shaves
@@ -82,8 +85,9 @@ for the action and a fixed value for the quantity.
 When an alert arrives, Tickerly checks it, works out whether the order opens
 or closes a position, converts the ticker into the format your exchange
 expects, and places the order. The exchange confirms or rejects it, and the
-result appears in your
-[alert log](https://tickerly.net/alert-log/) and in your notifications.
+result appears in your [alert log](../monitoring/alert-log.md) and, if you
+have them turned on, in your [email notifications](../monitoring/notifications.md).
+If an order was rejected, [Errors](../errors/index.md) explains the message.
 
 Nothing about this is configured per strategy. Once your exchange is
 connected, every alert carrying that pointer is processed the same way.

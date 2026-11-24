@@ -82,4 +82,4 @@ because the open position is read from the master wallet. See
 ## See also
 
 - [Entries, exits and positions](../positions.md)
-- [Send a manual alert](https://tickerly.net/trigger-manual-alert/)
+- [Send a manual alert](../../monitoring/manual-alert.md)
