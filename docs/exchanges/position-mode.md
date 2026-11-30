@@ -76,6 +76,9 @@ key screen.
     cannot be changed from the terminal; your broker must supply the other
     account type.
 
+    The MetaTrader connection works with both, with no setting in Tickerly
+    and no special alert format: standard alerts work either way.
+
 ## Changing mode on an open position
 
 Exchanges generally refuse to switch position mode while a position is open or

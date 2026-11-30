@@ -11,12 +11,12 @@ you expected.
 |---|---|
 | User Name | Your Tickerly user name |
 | Pointer | The pointer the alert carried, which identifies the connection |
-| Exchange | The connection type, in Tickerly's internal form — for example `hyperliquidperps` |
+| Exchange | The connection type, in Tickerly's internal form — for example `hyperliquidperps` or `mt5` |
 | Ticker | The symbol after conversion, in your exchange's own format — for example `BTC/USDC:USDC` or `EUR_USD` |
-| Action | `buy` or `sell` |
-| Quantity | The size that was sent |
+| Action | `buy` or `sell`; on MetaTrader, the trade's step — for example `Enter_long` or `Exit_long` |
+| Quantity | The size that was sent; on MetaTrader, in lots — 1,000 units of EURUSD shows as `0.01` |
 | Time (UTC) | When the alert was processed, in UTC |
-| Result | `Order placed`, or why the order was not placed |
+| Result | `Order placed`, or why the order was not placed; on MetaTrader, `Order queued` first |
 
 Because the ticker is shown after conversion, the log is the quickest way to
 check that a symbol resolved to what you meant — see
@@ -25,6 +25,12 @@ check that a symbol resolved to what you meant — see
 ## Reading the result
 
 **Order placed** means the exchange accepted the order.
+
+On a [MetaTrader](../metatrader/index.md) connection each order shows twice:
+**Order queued** when Tickerly accepts it, then **Order placed** once your
+terminal has collected and placed it, normally a second or two later. A
+queued row with no placed row after it means the terminal did not collect the
+order — see [The connector](../metatrader/connector.md).
 
 Anything else explains, in plain language, why the order was not placed. Long
 results are shortened in the table: select one to open the full text. Most

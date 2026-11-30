@@ -9,13 +9,19 @@ This page is the reference for what it needs in order to work.
 
 ## Getting the connector
 
-The simplest route is the MQL5 marketplace, from inside your terminal: search
-for **Tickerly TV Connector** and install it there. The terminal handles
-placement and updates for you.
+**MetaTrader 4:** the simplest route is the MQL5 marketplace, from inside
+your terminal: search for **Tickerly TV Connector** and install it there. The
+terminal handles placement and updates for you.
 
-If you install it manually instead, the file goes in the terminal's Experts
-folder — reachable through **File → Open Data Folder** — and the terminal
-needs a refresh of the Expert Advisors list before it appears.
+**MetaTrader 5:** the connector is not on the MQL5 marketplace. Download it
+from [Connect TradingView to MetaTrader](https://tickerly.net/connect-to-metatrader/),
+put the file in the terminal's Experts folder — reachable through
+**File → Open Data Folder**, then **MQL5 → Experts** — and refresh the Expert
+Advisors list in the Navigator (right-click **Expert Advisors**, then
+**Refresh**) before it appears.
+
+The MetaTrader 4 connector can be installed the same way, into
+**MQL4 → Experts**.
 
 ## Three settings it depends on
 
@@ -35,6 +41,9 @@ listed URL** and add:
 ```
 http://alerts.tickerly.net
 ```
+
+That address on its own is what works. Add it as shown, even where the
+connector's description inside the terminal shows a longer one.
 
 !!! warning "Enter the address exactly"
     MetaTrader matches this entry strictly. `https://` instead of `http://`,

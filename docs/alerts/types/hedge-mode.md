@@ -94,8 +94,9 @@ Most exchanges default to one-way mode.
 
 === "MetaTrader"
 
-    Hedging is a property of the account your broker issued. If your account
-    is a netting account, your broker must supply a hedging account instead.
+    Nothing to set. Your broker issued your account as hedging or netting, and
+    the MetaTrader connection works with either, with no setting in Tickerly or
+    the terminal and no special alert format. The standard alert is enough.
 
 ## Exchange support
 
@@ -106,6 +107,10 @@ standard alert is enough on its own; including `hedgemode` is accepted and
 does no harm. Whether long and short can be open at once is decided by your
 Oanda account's hedging setting.
 
+On MetaTrader 4 and 5, the connection supports both hedging and netting
+(one-way) accounts without any configuration, and the standard alert works on
+both. No hedge mode alert is needed.
+
 ## Constraints
 
 **Cannot be combined with swing alerts.** See [Swing alerts](swing.md).
@@ -113,8 +118,9 @@ Oanda account's hedging setting.
 **Mismatched modes are rejected.** Sending hedge alerts to an account in
 one-way mode, or standard alerts to an account in hedge mode, produces
 rejections from the exchange. If orders stopped placing after you changed your
-account's position mode, this is usually why. Oanda is the exception: both
-alert formats work there.
+account's position mode, this is usually why. Oanda and MetaTrader are the
+exceptions: on Oanda both alert formats work, and on MetaTrader the standard
+alert works on hedging and netting accounts alike.
 
 ## See also
 

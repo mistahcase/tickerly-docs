@@ -11,7 +11,7 @@ it does not, so you can tell a real problem from expected behaviour.
 | Order delivery | Collected by your terminal | Sent straight to the exchange |
 | If the link is down | Order expires after 60 seconds | Order is placed as normal |
 | Swing strategies | Standard alert handles them | Needs a [swing alert](../alerts/types/swing.md) |
-| Hedge mode | Set by your broker's account type | Set in your exchange account |
+| Hedge mode | Hedging or netting, as your broker issued the account; the standard alert works on both | Set in your exchange account |
 | [Full trade alerts](../alerts/types/full-trade.md) | Not supported | Bybit, Binance, Oanda, Capital.com |
 | [Close all alerts](../alerts/types/close-all.md) | Not supported | Supported on most |
 
@@ -46,6 +46,9 @@ property of the account your broker issued:
 
 You cannot switch between them in the terminal. If you need hedging and have
 a netting account, your broker has to supply a different account.
+
+Tickerly's MetaTrader connection supports both, with no configuration and no
+special alert format: use the standard alert on either kind of account.
 
 See [Hedge mode alerts](../alerts/types/hedge-mode.md).
 
@@ -93,8 +96,9 @@ MetaTrader, the order waits for the connector to collect it, which is normally
 near-instant but depends on your terminal being reachable.
 
 Your alert log reflects this: an order accepted by Tickerly and waiting shows
-as queued rather than placed. A queued order that is never collected within
-60 seconds is discarded, and you are notified.
+as **Order queued**, and a second row, **Order placed**, follows once your
+terminal has collected and placed it. A queued order that is never collected
+within 60 seconds is discarded, and you are notified.
 
 In practice this means a MetaTrader setup needs the terminal watched in a way
 a direct connection does not. See
