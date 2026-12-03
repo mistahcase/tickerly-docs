@@ -11,7 +11,7 @@ demo environment when the connection's name contains the word **test**. This
 applies to every direct connection: the crypto exchanges, Oanda, Capital.com
 and Alpaca.
 
-When adding the exchange, put `test` anywhere in **EXCHANGE ACCOUNT NAME**:
+When adding the exchange, put `test` anywhere in **Exchange account name**:
 
 | Account name | Routes to |
 |---|---|
@@ -80,6 +80,12 @@ one for certain markets only. The **Demo account** column under
 [Feature support](supported.md#feature-support) shows which do. If orders on a
 `test` connection are rejected with credential or availability errors, check
 whether your exchange runs a demo environment for that market.
+
+!!! note "Kraken has no demo to route to"
+    Kraken closed its public futures demo environment on 14 July 2025, and
+    Kraken spot and margin have no demo either. Keep `test` out of the name
+    of a Kraken connection, and check a new one with a small live order
+    instead.
 
 To test a new connection without waiting for your strategy, send it a
 [manual alert](../monitoring/manual-alert.md).

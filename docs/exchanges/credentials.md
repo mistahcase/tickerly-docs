@@ -2,7 +2,8 @@
 
 Exchanges do not agree on what to call their API credentials. The Tickerly
 form uses one set of field names for all of them, so the value your exchange
-calls a "personal token" may belong in a box labelled **API SECRET**.
+calls a "personal token" may belong in the box whose label begins
+**API Secret**.
 
 This page says which value goes where.
 
@@ -10,10 +11,10 @@ This page says which value goes where.
 
 | Tickerly field | Holds |
 |---|---|
-| **EXCHANGE ACCOUNT NAME** | A label of your choosing. Must contain `test` for a demo account — see [Demo and test accounts](demo-accounts.md). |
-| **API KEY / ACCOUNT ID** | The public identifier |
-| **API SECRET / API ACCESS TOKEN / API USER NAME** | The secret value |
-| **API PASSWORD / API PASSPHRASE** | A third value, where the exchange uses one |
+| **Exchange account name** | A label of your choosing. Must contain `test` for a demo account — see [Demo and test accounts](demo-accounts.md). |
+| **API Key / Account ID / Wallet Address** | The public identifier |
+| **API Secret / API Access Token / API User name / API private key** | The secret value |
+| **API memo / API password / API passphrase** | A third value, where the exchange uses one |
 | **ACCOUNT ID** | An additional account identifier, where the exchange uses one |
 
 Not every exchange uses every field. Leave unused fields empty.
@@ -24,16 +25,16 @@ Not every exchange uses every field. Leave unused fields empty.
 
     | Oanda calls it | Enter it in |
     |---|---|
-    | v20 Account Number | API KEY / ACCOUNT ID |
-    | Personal token | API SECRET / API ACCESS TOKEN / API USER NAME |
+    | v20 Account Number | API Key / Account ID / Wallet Address |
+    | Personal token | API Secret / API Access Token / API User name / API private key |
 
 === "Capital.com"
 
     | Capital.com calls it | Enter it in |
     |---|---|
-    | API Key | API KEY / ACCOUNT ID |
-    | Account email address | API SECRET / API ACCESS TOKEN / API USER NAME |
-    | Custom Password (API) | API PASSWORD / API PASSPHRASE |
+    | API Key | API Key / Account ID / Wallet Address |
+    | Account email address | API Secret / API Access Token / API User name / API private key |
+    | Custom Password (API) | API memo / API password / API passphrase |
 
     The custom password is the one you set when creating the API key, not your
     Capital.com login password.
@@ -42,15 +43,15 @@ Not every exchange uses every field. Leave unused fields empty.
 
     | Alpaca calls it | Enter it in |
     |---|---|
-    | Key | API KEY / ACCOUNT ID |
-    | Secret | API SECRET / API ACCESS TOKEN / API USER NAME |
+    | Key | API Key / Account ID / Wallet Address |
+    | Secret | API Secret / API Access Token / API User name / API private key |
 
 === "Binance"
 
     | Binance calls it | Enter it in |
     |---|---|
-    | API Key | API KEY / ACCOUNT ID |
-    | Secret Key | API SECRET / API ACCESS TOKEN / API USER NAME |
+    | API Key | API Key / Account ID / Wallet Address |
+    | Secret Key | API Secret / API Access Token / API User name / API private key |
 
     The same mapping applies to Binance, Binance COIN-M, Binance USD-M and
     Binance US. Choose the connection type that matches the market you intend
@@ -60,8 +61,8 @@ Not every exchange uses every field. Leave unused fields empty.
 
     | Bybit calls it | Enter it in |
     |---|---|
-    | APIKey | API KEY / ACCOUNT ID |
-    | API Secret | API SECRET / API ACCESS TOKEN / API USER NAME |
+    | APIKey | API Key / Account ID / Wallet Address |
+    | API Secret | API Secret / API Access Token / API User name / API private key |
 
     Enable sub-account or account transfer when creating the key if you intend
     to trade from a sub-account.
@@ -70,26 +71,28 @@ Not every exchange uses every field. Leave unused fields empty.
 
     | Bitget calls it | Enter it in |
     |---|---|
-    | API key | API KEY / ACCOUNT ID |
-    | Secret key | API SECRET / API ACCESS TOKEN / API USER NAME |
-    | Passphrase (API token) | API PASSWORD / API PASSPHRASE |
+    | API key | API Key / Account ID / Wallet Address |
+    | Secret key | API Secret / API Access Token / API User name / API private key |
+    | Passphrase (API token) | API memo / API password / API passphrase |
 
 === "Kraken"
 
     | Kraken calls it | Enter it in |
     |---|---|
-    | API key | API KEY / ACCOUNT ID |
-    | Private key | API SECRET / API ACCESS TOKEN / API USER NAME |
+    | API key | API Key / Account ID / Wallet Address |
+    | Private key | API Secret / API Access Token / API User name / API private key |
 
     The same mapping applies to Kraken, Kraken Margin and Kraken Futures.
+    Kraken and Kraken Margin take a spot key; Kraken Futures takes a futures
+    key of its own — see [API keys and permissions](api-keys.md#kraken).
 
 === "KuCoin"
 
     | KuCoin calls it | Enter it in |
     |---|---|
-    | API Key | API KEY / ACCOUNT ID |
-    | API Secret | API SECRET / API ACCESS TOKEN / API USER NAME |
-    | API Passphrase | API PASSWORD / API PASSPHRASE |
+    | API Key | API Key / Account ID / Wallet Address |
+    | API Secret | API Secret / API Access Token / API User name / API private key |
+    | API Passphrase | API memo / API password / API passphrase |
 
     The passphrase is the one you chose when creating the key, not your
     KuCoin login password. The same mapping applies to KuCoin and
@@ -99,8 +102,8 @@ Not every exchange uses every field. Leave unused fields empty.
 
     | Hyperliquid calls it | Enter it in |
     |---|---|
-    | API wallet address | API KEY / ACCOUNT ID |
-    | API wallet private key | API SECRET / API ACCESS TOKEN / API USER NAME |
+    | API wallet address | API Key / Account ID / Wallet Address |
+    | API wallet private key | API Secret / API Access Token / API User name / API private key |
     | Master wallet address | ACCOUNT ID |
 
     Hyperliquid uses an API wallet that is separate from the wallet holding

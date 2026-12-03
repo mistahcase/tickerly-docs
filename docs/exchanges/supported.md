@@ -48,7 +48,7 @@ Current prices and limits are on the
 | Bitget | ● | — | ● | ● |
 | Kraken | — | — | ● | — |
 | Kraken Margin | — | — | ● | — |
-| Kraken Futures | — | — | ● | ● |
+| Kraken Futures | — | — | ● | — |
 | KuCoin | — | — | ● | ● |
 | KuCoin Futures | — | — | ● | ● |
 | Hyperliquid Spot | — | — | ● | — |
@@ -70,7 +70,8 @@ and are not listed.
 [Close all alerts](../alerts/types/close-all.md).
 
 **Demo account** — the exchange runs a demo or test environment that Tickerly
-can route to. See [Demo and test accounts](demo-accounts.md).
+can route to. See [Demo and test accounts](demo-accounts.md). Kraken Futures
+is no longer marked: Kraken closed its public futures demo on 14 July 2025.
 
 ## Availability varies by country
 

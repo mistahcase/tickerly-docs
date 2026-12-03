@@ -25,6 +25,9 @@ as separate toggles. Enable those only for the markets you actually intend to
 trade — futures trading permission is needed for a futures connection, for
 example, but spot-only traders can leave it off.
 
+Exchanges use their own names for these permissions. Kraken's are listed
+under [Kraken](#kraken).
+
 ## IP whitelisting
 
 Where your exchange supports restricting an API key to specific addresses, add:
@@ -66,8 +69,47 @@ A connection that worked and then stopped is usually one of these:
 - **The key was deleted.** Some exchanges revoke all keys when the account
   password changes or when 2FA is reset.
 
-In each case the fix is the same: create a fresh key at the exchange and
-update the credentials on your Tickerly connection.
+Where the exchange lets you edit a key, as Kraken does, a changed whitelist
+or permission can be put right on the key itself. Otherwise, and for an
+expired or deleted key, create a fresh key at the exchange and update the
+credentials on your Tickerly connection.
+
+## Kraken
+
+Kraken has two kinds of API key. Both are created in Kraken Pro under
+**Settings**, **Connections & API**.
+
+| Tickerly connection | Key to create |
+|---|---|
+| Kraken, Kraken Margin | Under **Spot trading API**, "API keys used for spot & margin trading" |
+| Kraken Futures | Under **Futures trading API**, "API keys used for futures trading only" |
+
+**Spot and margin keys.** The trading permission is called **Create & modify
+orders**. A key without it still reads your account, but Kraken refuses every
+order — see
+[Credentials or permissions rejected](../errors/index.md#credentials-or-permissions-rejected).
+The key that placed Tickerly's own test orders on Kraken had these six boxes
+ticked:
+
+| Section of Kraken's form | Box |
+|---|---|
+| Funds permissions | Query |
+| Orders and trades | Query open orders & trades |
+| Orders and trades | Query closed orders & trades |
+| Orders and trades | Create & modify orders |
+| Orders and trades | Cancel & close orders |
+| Data | Query ledger entries |
+
+Leave **Withdraw** unticked. A spot key's boxes can be changed after the key
+is created, so a missing permission does not need a new key: edit the key,
+tick the box and save.
+
+**Futures keys.** There are no boxes. Set **General API** to **Full access**,
+which is the trading permission. When this was checked in November 2026, the
+form opened with **Withdrawal API** at **Full access** as well: set it to
+**No access** before you generate the key.
+
+On both forms the whitelist is called **IP address restriction**.
 
 ## Next
 

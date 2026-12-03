@@ -11,16 +11,20 @@ you expected.
 |---|---|
 | User Name | Your Tickerly user name |
 | Pointer | The pointer the alert carried, which identifies the connection |
-| Exchange | The connection type, in Tickerly's internal form — for example `hyperliquidperps` or `mt5` |
-| Ticker | The symbol after conversion, in your exchange's own format — for example `BTC/USDC:USDC` or `EUR_USD` |
+| Exchange | The connection type, in Tickerly's internal form — for example `hyperliquidperps`, `kraken` or `mt5` |
+| Ticker | The symbol after conversion, in your exchange's own format — for example `BTC/USDC:USDC`, `EUR_USD` or, for BTCUSD on Kraken, `XXBTZUSD` |
 | Action | `buy` or `sell`; on MetaTrader, the trade's step — for example `Enter_long` or `Exit_long` |
-| Quantity | The size that was sent; on MetaTrader, in lots — 1,000 units of EURUSD shows as `0.01` |
+| Quantity | The size that was sent; on MetaTrader, in lots — 1,000 units of EURUSD shows as `0.01`. A very small size can show in scientific notation — on Kraken, 0.00006 shows as `6e-05` |
 | Time (UTC) | When the alert was processed, in UTC |
 | Result | `Order placed`, or why the order was not placed; on MetaTrader, `Order queued` first |
 
 Because the ticker is shown after conversion, the log is the quickest way to
 check that a symbol resolved to what you meant — see
 [Ticker formats](../alerts/tickers.md).
+
+On a Kraken connection the ticker is Kraken's API name for the pair, not the
+name on its charts. Kraken's API calls bitcoin XBT, so BTCUSD shows as
+`XXBTZUSD`.
 
 ## Reading the result
 

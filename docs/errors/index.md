@@ -103,13 +103,20 @@ account. Changing `buy` to `sell` will not help.
 instrument. If not, choose one it can trade, or use an account that offers it.
 See [Symbols must exist on your exchange](../alerts/tickers.md#symbols-must-exist-on-your-exchange).
 
-**Codes:** Binance `-2010`; Kraken `EAccount:Invalid permissions`.
+**Codes:** Binance `-2010`; Kraken `EAccount:Invalid permissions`, for example
+`EAccount:Invalid permissions:… trading restricted for …`.
+
+Kraken's `EAccount:Invalid permissions` is about what the account may trade.
+An API key that lacks a permission gets a different code,
+`EGeneral:Permission denied` — see
+[Credentials or permissions rejected](#credentials-or-permissions-rejected).
 
 ## Credentials or permissions rejected
 
 **The log says something like:** "The exchange is rejecting your API
-credentials", "Your API key has expired", or "Permission denied … Please check
-your API key permissions".
+credentials", "Your API key has expired", "Permission denied … Please check
+your API key permissions", or "You do not have permission to perform the buy
+on XXBTZUSD at Kraken".
 
 **Why:** the exchange refused the API key. Common causes:
 
@@ -118,20 +125,34 @@ your API key permissions".
   example the API password on Capital.com
 - the key has an IP whitelist that does not include `217.160.238.76`
 - the key lacks trading permission, or futures permission for a futures
-  connection
+  connection — on a Kraken spot key, the box **Create & modify orders**
 - demo keys are used on a live connection, or live keys on a demo one
 
 **Fix:** check which value goes in which field in
-[Credential fields by exchange](../exchanges/credentials.md). If that is right,
-create a new key with trading and reading enabled (never withdrawals) and
-whitelist `217.160.238.76` — see [API keys and permissions](../exchanges/api-keys.md).
+[Credential fields by exchange](../exchanges/credentials.md). If that is right
+and the key only lacks a permission or the whitelist entry, edit the key at
+the exchange where it lets you, as Kraken does. Otherwise create a new key
+with trading and reading enabled (never withdrawals) and whitelist
+`217.160.238.76` — see [API keys and permissions](../exchanges/api-keys.md).
 Demo keys work only on a connection whose name contains `test` — see
 [Demo and test accounts](../exchanges/demo-accounts.md).
 
 **Codes:** Binance `-2015` ("Invalid API-key, IP, or permissions for action");
 Bybit `10010` ("Unmatched IP"); Bitget `40014`; KuCoin `400003`
-("KC-API-KEY not exists"); Capital.com `error.invalid.details`,
-`error.null.password`; Oanda "The provided request was forbidden".
+("KC-API-KEY not exists"); Kraken `EGeneral:Permission denied`; Capital.com
+`error.invalid.details`, `error.null.password`; Oanda "The provided request
+was forbidden".
+
+!!! note "Kraken: tick Create & modify orders"
+    Kraken answers `EGeneral:Permission denied` when the key is valid but
+    lacks the permission the request needs. To place an order, that
+    permission is **Create & modify orders**, and the log reads, for example,
+    "You do not have permission to perform the buy on XXBTZUSD at Kraken."
+    The action and the pair in the message are your own order's.
+
+    You do not need a new key. In Kraken Pro, open **Settings**, then
+    **Connections & API**, edit the key, tick **Create & modify orders** and
+    save, confirming if Kraken asks. Then send the alert again.
 
 !!! note "Oanda tokens and new accounts"
     An Oanda personal access token does not cover sub-accounts added after
@@ -189,6 +210,7 @@ check it against the exchange's step size. For forex, quantity is in units:
 1,000 units is 0.01 lot. See [quantity](../alerts/fields.md#quantity).
 
 **Codes:** Binance `LOT_SIZE`, `MARKET_LOT_SIZE`; Kraken
+`EOrder:Order minimum not met`, `EOrder:Cost minimum not met`,
 `EGeneral:Invalid arguments:volume`; Capital.com `error.invalid.size.minvalue`.
 
 ## Order too large
